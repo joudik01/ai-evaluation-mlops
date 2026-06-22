@@ -1,0 +1,3 @@
+{"id": "q1", "question": "What is the capital of France?", "reference": "The capital of France is Paris.", "context": ["France is a country in Western Europe.", "Paris is the capital and most populous city of France."]}
+{"id": "q2", "question": "Who wrote the play Romeo and Juliet?", "reference": "Romeo and Juliet was written by William Shakespeare.", "context": ["William Shakespeare was an English playwright.", "Romeo and Juliet is a tragedy written by Shakespeare."]}
+{"id": "q3", "question": "What is the boiling point of water at sea level in Celsius?", "reference": "Water boils at 100 degrees Celsius at sea level.", "context": ["At standard atmospheric pressure, water boils at 100 degrees Celsius."]}

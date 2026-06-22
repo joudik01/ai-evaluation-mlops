@@ -1,0 +1,28 @@
+model:
+  name: microsoft/Phi-3.5-mini-instruct
+  max_new_tokens: 256
+  temperature: 0.0
+  attn_implementation: eager        # flash_attention_2 on A100/A6000/H100
+
+serving:
+  host: 0.0.0.0
+  port: 8000
+
+evaluation:
+  use_paraphrases: true
+  thresholds:                        # below "overall" => trigger update
+    overall: 0.75
+    consistency: 0.85
+    hallucination: 0.80
+    factual_grounding: 0.70
+    drift: 0.80
+
+registry:
+  tracking_uri: ./mlruns
+  model_name: phi-qa-service
+
+experiment:
+  baseline_file: data/baseline_questions.jsonl
+  rag_corpus_dir: data/rag_corpus
+  use_squad: false                   # set true to evaluate on a SQuAD slice
+  squad_n: 50

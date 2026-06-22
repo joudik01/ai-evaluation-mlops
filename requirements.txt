@@ -1,0 +1,15 @@
+torch>=2.3.1
+transformers>=4.43.0
+accelerate>=0.31.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+mlflow>=2.14
+pydantic>=2.0
+pyyaml>=6.0
+sentence-transformers>=2.7
+requests>=2.31
+datasets>=2.0            # optional, only for the SQuAD loader
+
+# PAEF evaluation toolkit — install separately (not on PyPI):
+#   git clone https://github.com/mukund1985/llm-eval-toolkit
+#   cd llm-eval-toolkit && pip install -r requirements.txt && pip install -e .

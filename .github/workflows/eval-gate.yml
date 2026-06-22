@@ -1,0 +1,31 @@
+name: paef-eval-gate
+
+on:
+  pull_request:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install pytest pyyaml
+      - run: pytest tests/test_policy.py -v
+
+  paef-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install PAEF toolkit
+        run: |
+          git clone https://github.com/mukund1985/llm-eval-toolkit
+          pip install -r llm-eval-toolkit/requirements.txt
+          pip install -e llm-eval-toolkit
+          pip install pyyaml
+      - name: Run eval gate on fixtures
+        run: python scripts/eval_gate.py --fixtures tests/fixtures/eval_fixtures.jsonl --threshold 0.75
